@@ -12,8 +12,11 @@
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<maven.compiler.source>21</maven.compiler.source>
-		<maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
+
+        <lombok.version>1.18.48</lombok.version>
+        <jackson.version>2.15.2</jackson.version>
+        <elasticsearch.version>9.4.2</elasticsearch.version>		
 	</properties>
 
 	<dependencies>
@@ -58,7 +61,8 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>1.18.32</version>
+			<version>${lombok.version}</version>
+            <scope>provided</scope>			
 		</dependency>
 		<dependency>
 			<groupId>net.nilosplace</groupId>
@@ -105,11 +109,19 @@
 		<plugins>
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.11.0</version>
-				<configuration>
-					<source>21</source>
-					<target>21</target>
-				</configuration>
+				<version>3.14.1</version>
+                <configuration>
+                    <release>${maven.compiler.release}</release>
+
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+
+                </configuration>
 			</plugin>
 
          <plugin>
